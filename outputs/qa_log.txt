@@ -1,0 +1,40 @@
+============================================================
+QA LOG — ENTSO-E Data Pipeline
+============================================================
+
+[1] Loading raw CSVs...
+  day_ahead_prices : 26,302 rows
+  wind_forecast    : 105,214 rows
+  solar_forecast   : 105,206 rows
+
+[2] Normalising timezones to UTC...
+  prices: timezone set to UTC
+  wind: timezone set to UTC
+  solar: timezone set to UTC
+
+[3] Resampling wind & solar from 15-min to hourly (mean)...
+  wind_forecast  after resample : 26,304 rows
+  solar_forecast after resample : 26,304 rows
+
+[4] Checking for missing hours...
+  Expected hourly timestamps: 26,304
+  day_ahead_prices    : 3 missing value(s) detected — forward-filling.
+  wind_forecast       : 4 missing value(s) detected — forward-filling.
+  solar_forecast      : 3 missing value(s) detected — forward-filling.
+
+[5] DST check (23-hour and 25-hour days in Europe/Berlin)...
+  23-hour days (clocks forward): [datetime.date(2022, 1, 1), datetime.date(2022, 3, 27), datetime.date(2023, 3, 26), datetime.date(2024, 3, 31)]
+  25-hour days (clocks back): [datetime.date(2022, 10, 30), datetime.date(2023, 10, 29), datetime.date(2024, 10, 27)]
+  DST handling: pipeline uses UTC throughout. No duplicate or missing hours.
+
+[6] Checking for negative prices (valid in DE but worth logging)...
+  Negative price hours: 826 (3.1% of dataset)
+
+[7] Merging all series into master DataFrame...
+  Master DataFrame shape: (26304, 7)
+  Columns: ['price_eur_mwh', 'wind_mw', 'solar_mw', 'hour', 'dayofweek', 'month', 'year']
+  Date range: 2022-01-01 00:00:00+00:00 → 2024-12-31 23:00:00+00:00
+
+  Final NaN check: PASSED — no missing values in master DataFrame.
+
+[8] Processed data saved to data\processed\master.csv

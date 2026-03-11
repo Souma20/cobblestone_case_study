@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+myenv/
+
+# Raw data (too large for git, regenerate with 01_data_ingestion.py)
+data/raw/
+data/processed/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
